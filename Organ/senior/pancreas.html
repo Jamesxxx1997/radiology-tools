@@ -7,7 +7,7 @@
     <script src="https://unpkg.com/@popperjs/core@2"></script>
     <script src="https://unpkg.com/tippy.js@6"></script>
     <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css">
-    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/themes/light-border.css">
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/themes/light-border.css">
     
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; margin: 20px; }
@@ -148,7 +148,7 @@
     const descriptions = {
         ".pdac_s": "<b>Pancreatic Ductal Adenocarcinoma</b>: Abrupt duct cutoff, upstream atrophy, and vascular encasement.",
         ".aip_s": "<b>Autoimmune Pancreatitis</b>: Sausage-shaped enlargement, capsule-like rim, and homogeneous delayed enhancement.",
-        ".mfcp_s": "<b>Mass-forming Chronic Pancreatitis</b>: Duct-penetrating sign, multiple strictures, and displaced calcifications.",
+        ".mfcp_s": "<b>Mass-forming Chronic Pancreatitis</b>: Duct-penetrating sign and multiple strictures.",
         ".pnet_s": "<b>Neuroendocrine Tumor</b>: Avid arterial enhancement. Well-defined; may have cystic degeneration.",
         ".scm_s": "<b>Serous Cystadenoma</b>: Microcystic pattern with a central calcified scar. Benign.",
         ".mcn_s": "<b>Mucinous Cystic Neoplasm</b>: Female predilection, body/tail location, 'ovarian-type' stroma.",
@@ -161,7 +161,7 @@
         ".cpnet_s":"<b>Cystic PNET</b>: Rare variant of PNET with cystic degeneration.",
         ".afpn_s":"<b>Focal Acute Pancreatitis</b>: Peripancreatic stranding (81% in acute pancreatitis vs. AIP), fluid collections, history of acute episode.",
         ".ipn_s":"<b>Infected Pancreatic Necrosis</b>: Gas within necrotic tissue, rim enhancement.",
-        ".mfcp2_s":"<b>Mass-forming Chronic Pancreatitis</b>: Displaced calcifications favor chronic pancreatitis over PDAC, irregular MPD with strictures.",
+        ".mfcp2_s":"<b>Mass-forming Chronic Pancreatitis</b>: Irregular MPD with strictures.",
         ".grp2_s":"<b>Groove Pancreatitis</b>: Sheet-like soft tissue in pancreaticoduodenal groove, duodenal wall thickening.",
         ".aip2_s":"<b>Focal Autoimmune Pancreatitis</b>: Homogeneous delayed enhancement, low ADC, tapered MPD narrowing."
     };
@@ -207,7 +207,7 @@
             } else if (sec.includes('autoimmune')) {
                 res = "<b>Features Favoring Autoimmune Pancreatitis:</b>\n• Diffuse/sausage-shaped enlargement (64-88%)\n• Capsule-like rim (59%)\n• Homogeneous delayed enhancement\n• Multiple Main Pancreatic Duct strictures (DOR 47)\n• Duct-penetrating sign (DOR 14)\n• Low Apparent Diffusion Coefficient value (≤0.88 × 10⁻³ mm²/s)";
             } else {
-                res = "<b>Features Favoring Mass-forming Chronic Pancreatitis:</b>\n• Duct-penetrating sign\n• Calcifications (especially if displaced)\n• Skip strictures of Main Pancreatic Duct or bile duct\n• Larger lesion size";
+                res = "<b>Features Favoring Mass-forming Chronic Pancreatitis:</b>\n• Duct-penetrating sign\n• Calcifications\n• Skip strictures of Main Pancreatic Duct or bile duct\n• Larger lesion size";
             }
             color = "#64748b";
         }
