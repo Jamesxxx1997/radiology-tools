@@ -18,14 +18,14 @@ This site is built on top of the structure and content created by **Dr. Irene Le
 
 - **Senior-only organs** (brain, spinal_cord, bones, lungs, heart, kidneys, spleen, stomach,
   bowel, urinary_bladder): Dr. Lee's tree, re-hosted with a 📘 attribution banner.
-- **Shared organs** (adrenal_glands, liver, pancreas): a combined page that stacks
+- **Shared organs** (adrenal_glands, liver): a combined page that stacks
   **Section 1 (📘 Dr. Lee)** above **Section 2 (📗 jamesxxx1997)**, each in its own frame.
-- **My-only organs**: none yet — will be added as new notes are written.
+- **Pancreas** (📗): an atlas of its own; Dr. Lee's tree and the older tool are tabs inside it.
 
 My sections are distilled (imaging content only) from personal notes:
 - Adrenal — MRI chemical-shift / T2-first tree (complements Dr. Lee's HU-branch tree)
 - Liver — dynamic-enhancement-first tree + ancillary chemical-shift / T2 / DWI / haemorrhage tables
-- Pancreas — imaging-only PDAC workup (epidemiology / risk / clinical sections removed)
+- Pancreas — scanning planes and rescue steps, lesions by site in both planes, ultrasound and CT signs (early cancer first), next steps, picture library. Clinical sentences link to the original wording; drawings and remarks made for this site are marked as such; pictures carry source and licence.
 
 ## File layout
 
@@ -35,7 +35,7 @@ Organ/
   <organ>.html                   senior-only pages (📘 banner + Dr. Lee's tree)
   adrenal_glands.html            combiner: senior frame + mine frame
   liver.html                     combiner
-  pancreas.html                  combiner
+  pancreas.html                  atlas (generated page; pictures in mine/assets/panc/atlas/)
   senior/<organ>.html            Dr. Lee's original pages (unmodified)
   mine/<organ>.html              my distilled trees
 ```

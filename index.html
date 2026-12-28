@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Radiology Diagnostic Portal — jamesxxx1997</title>
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
     <script src="https://unpkg.com/@popperjs/core@2"></script>
@@ -115,7 +116,7 @@
 
     <div class="header">
         <h2>Imaging Support System <span style="font-size:0.8rem;color:#94a3b8;font-weight:normal;">· jamesxxx1997</span></h2>
-        <button class="home-btn" onclick="showDashboard()">Home Portal</button>
+        <button class="home-btn" onclick="goHome()">Home Portal</button>
     </div>
 
     <div class="main-content">
@@ -177,17 +178,33 @@
 
         mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
 
+        let lastTool = null;
+        var restoring = false;  // read by the page in the frame, which then returns to its last place
+        const openTool = () => sessionStorage.getItem('portalTool');
+        function openFrame(url) { document.getElementById('toolFrame').contentWindow.location.replace(new URL(url, document.baseURI).href); }
+        function goHome() { if (openTool()) history.pushState({ list: 1 }, ''); showDashboard(); }
+        window.addEventListener('popstate', ev => {
+            const url = ev.state && ev.state.list ? null : (ev.state && ev.state.tool) || lastTool;
+            if (!url) showDashboard(); else if (openTool() !== url) { restoring = true; loadTool(url, true); }
+        });
+        const entry = performance.getEntriesByType('navigation')[0], opened = openTool();  // reload keeps the opened page
+        if (opened && entry && entry.type !== 'navigate') { restoring = true; history.replaceState({ tool: opened }, ''); loadTool(opened, true); }
+        else { sessionStorage.removeItem('portalTool'); history.replaceState({ list: 1 }, ''); }
+
         function showDashboard() {
             document.getElementById('dashboard').style.display = 'block';
             document.getElementById('toolFrame').style.display = 'none';
-            document.getElementById('toolFrame').src = 'about:blank';
+            openFrame('about:blank');
+            sessionStorage.removeItem('portalTool');
         }
 
-        function loadTool(url) {
+        function loadTool(url, back) {
+            if (!back) { restoring = false; history.pushState({ tool: url }, ''); }
+            sessionStorage.setItem('portalTool', lastTool = url);
             document.getElementById('dashboard').style.display = 'none';
             const frame = document.getElementById('toolFrame');
             frame.style.display = 'block';
-            frame.src = url;
+            openFrame(url);
 
             frame.onload = function() {
                 const innerDoc = frame.contentDocument || frame.contentWindow.document;

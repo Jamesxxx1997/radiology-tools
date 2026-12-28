@@ -198,7 +198,7 @@ const LIVER = new Set(['S1','S2','S3','S4a','S4b','S5','S6','S7','S8','Dome']);
 
 /* ---------- items: one row = one probe action ---------- */
 const A='mine/assets/abd_us/';
-const CR = { note:'筆記附圖（教學講義）', unk:'筆記附圖（原始出處未確認）', sam:"Dr. Sam's Imaging Library", cs:'CardioServ', th:'Thieme, Ultrasound Teaching Manual (Hofer)', panc:'Pancreas 頁標準切面（作者教學投影片）' };
+const CR = { note:'筆記附圖（教學講義）', unk:'筆記附圖（原始出處未確認）', sam:"Dr. Sam's Imaging Library", cs:'CardioServ', th:'Thieme, Ultrasound Teaching Manual (Hofer)', panc:'作者教學投影片。橫切 ①–③：<a href=https://www.clinicalultrasound.org/upload/pdf/cu-2-1-1.pdf target=_blank rel=noopener>Lee &amp; Cheon 2017</a> 圖 4–6，裁切；縱切 D：<a href=https://pmc.ncbi.nlm.nih.gov/articles/PMC6974328/ target=_blank rel=noopener>Okaniwa 2020</a> 圖 4b，裁切；兩篇都是 <a href=https://creativecommons.org/licenses/by-nc/4.0/ target=_blank rel=noopener>CC BY-NC 4.0</a>' };
 const PANC='mine/assets/panc/';
 const POS = { sup:{k:'sup',label:'Supine 仰臥',sub:'先把仰臥能掃的全部掃完，再翻身'}, lld:{k:'lld',label:'LLD 左側臥（右側朝上）',sub:'右肝 / 膽囊 / 右腎'}, rld:{k:'rld',label:'RLD 右側臥（左側朝上）',sub:'脾 / 胰尾 / 左腎'} };
 
@@ -211,7 +211,7 @@ const STATIONS = [
  ]},
  { pos:'sup', id:'st_eptv', name:'Epigastric transverse（劍突下橫切）', items:[
    { id:'ep_tv_liver', req:1, lbl:'往下 sweep 到肝臟消失', note:'landmark：P2 / P3 / P4 與 UP（umbilical portion）', cov:['S2','S3','S4a','S4b'], img:'epi_transverse.png', cr:'note' },
-   { id:'ep_tv_panc',  req:1, lbl:'Pancreas 橫切 ① celiac ② SV–SMA ③ SMV 三層', note:'點圖放大；互動滑桿版在 <a href="pancreas.html" target="_blank">Pancreas 頁</a>', cov:['Phead','Pneck','Pbody','Ptail'],
+   { id:'ep_tv_panc',  req:1, lbl:'Pancreas 橫切 ① celiac ② SV–SMA ③ SMV 三層', note:'點圖放大；每個切面怎麼掃在 <a href="pancreas.html#scan/T1" target="_blank">Pancreas 頁</a>', cov:['Phead','Pneck','Pbody','Ptail'],
      imgs:[['tv1.jpg','① Celiac 層：aorta → celiac → CHA / splenic a.；body · tail'],['tv2.jpg','② SV–SMA 層：脾靜脈繞行；head · neck · body · tail 一覽'],['tv3.jpg','③ SMV 層：oval SMV 周圍 head · uncinate · neck']], wide:1, cr:'panc' },
    { id:'ep_lg_panc',  req:1, lbl:'Pancreas 縱切 A→E（IVC → SMV → Ao/SMA → 胃/左腎窗 → 脾窗）', note:'A = head（landmark MPV / IVC），E = tail；最右圖為 A–E 探頭位置對照', cov:['Phead','Pneck','Pbody','Ptail'],
      imgs:[['lg_a.jpg','A · IVC 層 → HEAD'],['lg_b.jpg','B · SMV 層 → NECK + uncinate'],['lg_c.jpg','C · Ao–SMA 層 → BODY'],['lg_d.jpg','D · 胃 / 左腎窗 → body–tail'],['lg_e.jpg','E · 脾窗 → TAIL'],['tv0.jpg','A–E 探頭位置對照圖']], cr:'panc' },

@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pancreas — jamesxxx1997 notes</title>
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
     <script src="https://unpkg.com/@popperjs/core@2"></script>
     <script src="https://unpkg.com/tippy.js@6"></script>
     <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css">
-    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/themes/light-border.css">
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/themes/light-border.css">
     <style>
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f8fafc; margin: 20px; }
         .container { max-width: 1400px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-top: 6px solid #10b981; }
@@ -19,6 +20,7 @@
         button.analyze { width: 100%; background: #059669; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 12px; }
         .result-box { background: #ecfdf5; padding: 18px; border-radius: 8px; border-left: 5px solid #059669; margin-top: 15px; line-height: 1.55; display: none; }
         .mermaid { display: flex; justify-content: center; overflow-x: auto; padding: 10px; min-height: 760px; }
+        @media (max-width: 700px) { body { margin: 6px; } .container { padding: 14px 10px; } .mermaid { justify-content: flex-start; } .mermaid svg { min-width: 470px; } }
         table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
         th, td { border: 1px solid #d1fae5; padding: 7px 9px; text-align: left; vertical-align: top; }
         th { background: #d1fae5; color: #064e3b; }
@@ -60,7 +62,7 @@
           <div style="font-size:.8rem;color:#047857;text-align:center;font-weight:600;margin-top:5px;">橫切 A–E 對位圖<br><span style="font-weight:400;color:#475569;">A–E ＝ 左側縱切的探頭位置</span></div>
         </div>
       </div>
-      <div style="font-size:.74rem;color:#64748b;text-align:right;">US planes 整理自作者 pancreas US 教學投影片。</div>
+      <div style="font-size:.74rem;color:#64748b;text-align:right;">US planes 整理自作者 pancreas US 教學投影片。橫切三張取自 <a href="https://www.clinicalultrasound.org/upload/pdf/cu-2-1-1.pdf" target="_blank" rel="noopener">Lee &amp; Cheon, Clinical Ultrasound 2017</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener license">CC BY-NC 4.0</a>，圖 4–6，只裁切；線圖也是原作者所繪）；縱切 D 取自 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6974328/" target="_blank" rel="noopener">Okaniwa, Gut and Liver 2020</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener license">CC BY-NC 4.0</a>，裁切）。</div>
     </div>
     <script>
     (function(){
@@ -107,7 +109,7 @@
     </div>
 
     <div class="card">
-        <h2>Imaging Tree (Hover nodes for detail)</h2>
+        <h2>Imaging Tree (hover or tap an end node; on a phone, swipe sideways)</h2>
         <div class="mermaid">
         graph LR
             Root((Suspected PDAC)) --- M[Modality &amp; Phase strategy]
@@ -115,8 +117,8 @@
             Root --- O[Occult / isoattenuating]
             Root --- DDx[Imaging mimics]
 
-            M --- PANCP[Pancreatic phase 40-45s]
-            M --- PVP[Portal venous 60-70s]
+            M --- PANCP[Pancreatic phase 40-50s]
+            M --- PVP[Portal venous 65-70s]
             M --- EUS[EUS / FNA]
 
             S --- MASS[Hypovascular mass]
@@ -140,8 +142,8 @@
         <table>
             <tr><th>Modality</th><th>Key point</th></tr>
             <tr><td><b>CT — arterial (25-30s)</b></td><td>Poor tumour-vs-parenchyma contrast → easy to miss.</td></tr>
-            <tr><td><b>CT — pancreatic phase (40-45s)</b></td><td><b>Detection phase.</b> Normal pancreas enhances bright; PDAC stays dark (hypovascular) → best contrast.</td></tr>
-            <tr><td><b>CT — portal venous (60-70s)</b></td><td>Staging: venous involvement &amp; liver metastases.</td></tr>
+            <tr><td><b>CT — pancreatic phase (40-50s)</b></td><td><b>Detection phase.</b> Normal pancreas enhances bright; typical PDAC stays dark (hypovascular) → best contrast.</td></tr>
+            <tr><td><b>CT — portal venous (65-70s)</b></td><td>Staging: venous involvement &amp; liver metastases.</td></tr>
             <tr><td><b>MRI — T1 fat-sat</b></td><td>Best parenchymal sequence. Normal pancreas <b>bright</b>; PDAC <b>dark</b> (desmoplastic stroma).</td></tr>
             <tr><td><b>MRI — T2</b></td><td>PDAC mildly low/iso; T2 mainly for cysts/necrosis/mucin.</td></tr>
             <tr><td><b>MRI — DWI</b></td><td>PDAC restricts: DWI bright / ADC dark.</td></tr>
@@ -159,8 +161,8 @@
         const box = document.getElementById('res');
         box.style.display = 'block';
         const map = {
-            mass: '<b>PDAC</b> (typical): hypovascular, ill-defined, hypoenhancing relative to normal parenchyma — best seen on the <b>pancreatic phase (40-45s)</b>. Assess SMA / celiac axis encasement for resectability.',
-            double: '<b>Double-duct sign</b> → head PDAC obstructing both CBD and MPD. Note: <b>uncinate</b> tumours are often far from the ducts and may show <b>no</b> double-duct sign (detected late, early vascular/duodenal invasion).',
+            mass: '<b>PDAC</b> (typical): hypovascular, ill-defined, hypoenhancing relative to normal parenchyma — best seen on the <b>pancreatic phase (40-50s)</b>. Assess SMA / celiac axis encasement for resectability.',
+            double: '<b>Double-duct sign</b> → suspect head PDAC obstructing both CBD and MPD. Not proof: mass-forming pancreatitis can cause it too. Note: <b>uncinate</b> tumours are often far from the ducts and may show <b>no</b> double-duct sign (detected late, early vascular/duodenal invasion).',
             occult: '<b>Isoattenuating PDAC</b> — up to 11% (27% if ≤2 cm) are isodense on CT. Suspect on indirect signs: abrupt MPD cut-off, distal parenchymal atrophy, focal contour change → go to <b>MRI or EUS</b>.',
             duct: '<b>Duct-penetrating sign</b> (duct passes through the mass without obstruction) favours <b>focal chronic pancreatitis</b> over PDAC.',
             hyper: '<b>Hypervascular</b> mass argues against PDAC → think <b>neuroendocrine tumour</b> (strong arterial enhancement) or solid pseudopapillary tumour.'
@@ -173,8 +175,8 @@
         ".benign": "Imaging mimic of PDAC — distinguishing feature in tooltip."
     };
     const nodeDesc = {
-        "PANCP": "<b>Pancreatic phase (40-45s)</b>: detection phase. Normal pancreas bright, PDAC dark (hypovascular) — maximal contrast.",
-        "PVP": "<b>Portal venous (60-70s)</b>: staging — SMV/PV involvement and liver metastases.",
+        "PANCP": "<b>Pancreatic phase (40-50s)</b>: detection phase. Normal pancreas bright, typical PDAC dark (hypovascular) — maximal contrast.",
+        "PVP": "<b>Portal venous (65-70s)</b>: staging — SMV/PV involvement and liver metastases.",
         "EUS": "<b>EUS</b>: highest sensitivity for &lt;2 cm tumours; best route for FNA/FNB tissue diagnosis.",
         "MASS": "<b>Hypovascular mass</b>: ill-defined, infiltrative, enhances less than normal parenchyma.",
         "DDUCT": "<b>Double-duct sign</b>: simultaneous CBD + MPD dilatation (head tumours). Absent in many uncinate tumours.",
@@ -186,13 +188,14 @@
         "AIP": "<b>Autoimmune pancreatitis</b>: diffuse 'sausage' gland with peripheral halo; responds to steroids."
     };
 
-    setTimeout(() => {
+    (function tips(k) {
+        if (!document.querySelector('.mermaid .node')) { if (k < 60) setTimeout(() => tips(k + 1), 250); return; }
         Object.keys(nodeDesc).forEach(id => {
             document.querySelectorAll('.mermaid .node').forEach(n => {
-                if (n.id && n.id.includes('-' + id + '-')) tippy(n, { allowHTML: true, theme: 'light-border', content: nodeDesc[id], placement: 'top' });
+                if (n.dataset.id === id || (n.id && n.id.includes('-' + id + '-'))) tippy(n, { allowHTML: true, theme: 'light-border', content: nodeDesc[id], placement: 'top' });
             });
         });
-    }, 1200);
+    })(0);
 </script>
 </body>
 </html>
