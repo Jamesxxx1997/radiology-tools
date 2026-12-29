@@ -59,7 +59,8 @@
             overflow-y: auto; /* Allows scrolling if content is long */
         }
 
-        iframe { width: 100%; height: 100%; border: none; display: none; }
+        iframe { width: 100%; height: 100%; border: none; display: block; }
+        iframe.away { position: absolute; left: -200vw; top: 0; }  /* waits outside the window: hidden with display or visibility it would lose its place in Safari */
 
         /* Dashboard View (Centered Organ List) */
         .dashboard {
@@ -97,6 +98,8 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
+        .nav-btn { position: relative; }
+        .nav-btn:hover::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 7px; }  /* the lifted button keeps the mouse, otherwise it trembles at its lower edge */
         .nav-btn:hover { 
             transform: translateY(-5px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -140,7 +143,14 @@
             </div>
         </div>
 
-        <iframe id="toolFrame" src="about:blank"></iframe>
+        <!-- one frame for each organ, in the order of organFiles below; 24 are enough for 24 organs. Written out here, because the browser finds only such frames again after a reload. -->
+        <iframe id="toolFrame" class="away" src="about:blank"></iframe>
+        <iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe>
+        <iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe>
+        <iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe>
+        <iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe>
+        <iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe>
+        <iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe><iframe class="away" src="about:blank"></iframe>
     </div>
 
     <script>
@@ -178,35 +188,85 @@
 
         mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
 
-        let lastTool = null;
-        var restoring = false;  // read by the page in the frame, which then returns to its last place
-        const openTool = () => sessionStorage.getItem('portalTool');
-        function openFrame(url) { document.getElementById('toolFrame').contentWindow.location.replace(new URL(url, document.baseURI).href); }
-        function goHome() { if (openTool()) history.pushState({ list: 1 }, ''); showDashboard(); }
-        window.addEventListener('popstate', ev => {
-            const url = ev.state && ev.state.list ? null : (ev.state && ev.state.tool) || lastTool;
-            if (!url) showDashboard(); else if (openTool() !== url) { restoring = true; loadTool(url, true); }
-        });
-        const entry = performance.getEntriesByType('navigation')[0], opened = openTool();  // reload keeps the opened page
-        if (opened && entry && entry.type !== 'navigate') { restoring = true; history.replaceState({ tool: opened }, ''); loadTool(opened, true); }
-        else { sessionStorage.removeItem('portalTool'); history.replaceState({ list: 1 }, ''); }
+        // Every organ keeps a frame of its own: Home and Back only hide and show it, so the page stays as it was left and nothing is loaded again.
+        const pages = organFiles.map(f => `Organ/${f}.html`), frames = [...document.querySelectorAll('.main-content > iframe')];
+        const ATLAS = 'Organ/pancreas.html', seen = new WeakSet();  // the atlas returns to its place by itself; seen: the documents this script looks after
+        let shown = sessionStorage.getItem('portalTool'), last = null;  // address of the page on the screen (null: the list) and of the last one
+        var restoring = true;  // read by the atlas: false when its button was pressed, then it starts anew
+        const frameOf = url => frames[pages.indexOf(url)];
+        const holds = url => { try { return frameOf(url).contentWindow.location.pathname === new URL(url, document.baseURI).pathname; } catch (e) { return false; } };
 
-        function showDashboard() {
-            document.getElementById('dashboard').style.display = 'block';
-            document.getElementById('toolFrame').style.display = 'none';
-            openFrame('about:blank');
-            sessionStorage.removeItem('portalTool');
+        function load(url) {
+            const frame = frameOf(url), old = frame.contentDocument;
+            frame.contentWindow.location.replace(new URL(url, document.baseURI).href); attend(url, old);
         }
 
-        function loadTool(url, back) {
-            if (!back) { restoring = false; history.pushState({ tool: url }, ''); }
-            sessionStorage.setItem('portalTool', lastTool = url);
-            document.getElementById('dashboard').style.display = 'none';
-            const frame = document.getElementById('toolFrame');
-            frame.style.display = 'block';
-            openFrame(url);
+        // Looks after a page from its first moment on and puts it back to its place after a reload.
+        // It does not wait for `load`, because the liver page embeds another site that can be slow.
+        function attend(url, old) {
+            const frame = frameOf(url), w = frame.contentWindow, key = 'y ' + url, y = url === ATLAS ? 0 : +sessionStorage.getItem(key) || 0;
+            let n = 0, at = 0, done = !y, free = () => {};
+            (function look() {
+                const doc = holds(url) && frame.contentDocument, root = doc && doc !== old && doc.documentElement;
+                if (root) {
+                    if (!seen.has(doc)) {
+                        seen.add(doc); at = w.scrollY;
+                        const h = w.history, push = h.pushState, stamp = () => { if (!history.state && shown) history.replaceState({ tool: shown }, ''); };
+                        h.pushState = function() { push.apply(h, arguments); stamp(); };  // Safari forgets which page is open when the page in the frame adds an entry to the history: write it again
+                        w.addEventListener('hashchange', stamp);
+                        if (y) {
+                            // Until the reader goes on, only this script moves the page: the browser would bring back an old place, and Chrome would follow the part on the screen while the sections above it grow.
+                            // Then both go back to the browser, otherwise Back after a section button of the page has no effect.
+                            h.scrollRestoration = 'manual'; root.style.overflowAnchor = 'none';
+                            free = () => { free = () => {}; h.scrollRestoration = 'auto'; root.style.overflowAnchor = ''; };
+                            ['click', 'keydown'].forEach(k => w.addEventListener(k, () => free(), { once: true, capture: true }));
+                            if (doc.readyState === 'complete') h.scrollRestoration = 'auto'; else w.addEventListener('load', () => { h.scrollRestoration = 'auto'; });
+                        }
+                        w.addEventListener('scroll', () => {
+                            if (!done || shown !== url) return;
+                            if (Math.abs(w.scrollY - y) > 2) free();
+                            sessionStorage.setItem(key, Math.round(w.scrollY));
+                        }, { passive: true });
+                    }
+                    if (!done && Math.abs(w.scrollY - at) > 2) { done = true; free(); }  // the reader has moved: leave him alone
+                    if (!done) { w.scrollTo(0, y); at = w.scrollY; done = Math.abs(at - y) < 3; }  // again while the page is still too short
+                    if (doc.readyState !== 'loading') { restoring = true; if (done) return; }
+                }
+                if (++n < 100) setTimeout(look, 100); else done = true;
+            })();
+        }
 
+        const entry = performance.getEntriesByType('navigation')[0], reloaded = entry && entry.type !== 'navigate', list = document.querySelector('.main-content');
+        let listY = reloaded ? +sessionStorage.getItem('listY') || 0 : 0;  // the list keeps its place as well, also after a reload
+        if (!reloaded) sessionStorage.removeItem('listY');
+        list.addEventListener('scroll', () => { if (!shown) sessionStorage.setItem('listY', listY = Math.round(list.scrollTop)); }, { passive: true });
+        function show(url) {
+            if (!shown && url) listY = list.scrollTop;
+            shown = url;
+            if (url) { last = url; sessionStorage.setItem('portalTool', url); } else sessionStorage.removeItem('portalTool');
+            document.getElementById('dashboard').style.display = url ? 'none' : 'block';
+            frames.forEach(f => { f.inert = f !== frameOf(url); f.className = f.inert ? 'away' : ''; if (url) f.id = f.inert ? '' : 'toolFrame'; });
+            if (!url) list.scrollTop = listY;
+        }
+
+        function loadTool(url) {  // a button of the list: the page starts anew
+            restoring = false; sessionStorage.removeItem('y ' + url);
+            history.pushState({ tool: url }, ''); show(url); load(url);
+        }
+
+        function goHome() { if (shown) history.pushState({ list: 1 }, ''); show(null); }
+
+        window.addEventListener('popstate', ev => {
+            const url = ev.state && ev.state.list ? null : (ev.state && ev.state.tool) || last;
+            if (url && !holds(url)) load(url);  // this and the next line: only after a reload
+            else if (url && !seen.has(frameOf(url).contentDocument)) attend(url);
+            if (url !== shown) show(url);
+        });
+
+        frames.forEach((frame, k) => {
             frame.onload = function() {
+                if (pages[k] && pages[k] === shown && frame.contentDocument && frame.contentWindow.location.href === 'about:blank') return load(pages[k]);  // Safari can empty the frame when Back passes a reload
+                if (pages[k] && holds(pages[k]) && !seen.has(frame.contentDocument)) attend(pages[k]);
                 const innerDoc = frame.contentDocument || frame.contentWindow.document;
                 const mermaidDiv = innerDoc.querySelector('.mermaid');
                 
@@ -234,7 +294,12 @@
                     });
                 }
             };
-        }
+        });
+
+        if (frameOf(shown) && reloaded) {  // a reload keeps the opened page and does not load the hidden ones
+            frames.forEach(f => { if (f !== frameOf(shown)) f.contentWindow.location.replace('about:blank'); });
+            history.replaceState({ tool: shown }, ''); show(shown); load(shown);
+        } else { history.replaceState({ list: 1 }, ''); show(null); }
     </script>
 </body>
 </html>

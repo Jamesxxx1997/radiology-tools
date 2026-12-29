@@ -41,15 +41,9 @@
         .section-title { scroll-margin-top: 70px; }
         .fig-note { font-size:0.82rem; color:#64748b; margin:4px 0 0; }
         .stat { font-weight:700; color:#047857; }
-        /* lightbox */
-        #lb-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; }
-        #lb-overlay.open { display:flex; }
-        #lb-overlay img { max-width:92vw; max-height:92vh; border-radius:8px; }
-        #lb-overlay:after { content:'✕'; position:fixed; top:18px; right:26px; color:#fff; font-size:2rem; cursor:pointer; }
     </style>
 </head>
 <body>
-<div id="lb-overlay" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt=""></div>
 <div class="container">
     <h1>Gallbladder Ultrasound <span class="tag">· jamesxxx1997</span></h1>
     <p class="intro">Preparation, technique, normal values, congenital variants, and wall thickening differential. Distilled from imaging notes.</p>
@@ -511,8 +505,8 @@
     </div>
 
 </div>
+<script src="zoom.js"></script>
 <script>
-function zoom(el){ document.getElementById('lb-img').src=el.src; document.getElementById('lb-overlay').classList.add('open'); }
 function jump(id){
     var el = document.getElementById(id);
     if(!el) return;

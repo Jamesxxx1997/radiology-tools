@@ -82,13 +82,6 @@
   figcaption b{ color:var(--ink); }
   .gal.wide{ grid-template-columns:minmax(0,720px); }
 
-  /* lightbox */
-  .lb{ position:fixed; inset:0; background:rgba(4,8,14,.92); display:none; align-items:center; justify-content:center;
-       z-index:99; padding:24px; cursor:zoom-out; }
-  .lb.open{ display:flex; }
-  .lb img{ max-width:96%; max-height:88%; border-radius:8px; }
-  .lb .cap{ position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#cdd8e4; font-size:.9rem; padding:0 20px; }
-
   /* references */
   sup.cite{ font-size:.62rem; font-weight:700; vertical-align:super; margin-left:1px; }
   sup.cite a{ color:var(--greenDk); text-decoration:none; }
@@ -350,11 +343,8 @@
   </footer>
 </div>
 
-<div class="lb" id="lb" onclick="this.classList.remove('open')">
-  <img id="lbImg" src="" alt="">
-  <div class="cap" id="lbCap"></div>
-</div>
 
+<script src="zoom.js"></script>
 <script>
   // ---- ① interactive picker ----
   var FEATURE_OPTS = {
@@ -423,14 +413,11 @@
     box.innerHTML = '<span class="tier '+tierClass+'">'+tier+'</span><br>'+body;
   }
 
-  // ---- lightbox ----
+  // ---- enlarged pictures: zoom.js ----
   document.querySelectorAll('.gal figure img').forEach(function(img){
     img.addEventListener('click', function(){
-      var lb = document.getElementById('lb');
-      document.getElementById('lbImg').src = img.src;
       var cap = img.closest('figure').querySelector('figcaption');
-      document.getElementById('lbCap').innerHTML = cap ? cap.innerHTML : '';
-      lb.classList.add('open');
+      zoom(img, cap ? cap.innerHTML : '');
     });
   });
 </script>
