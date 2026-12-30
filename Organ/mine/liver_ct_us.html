@@ -50,7 +50,7 @@
   .seg.active text{ fill:#fff; }
   .plane{ stroke:#f59e0b; stroke-width:2; stroke-dasharray:7 5; }
   .planelab{ fill:#b45309; font-size:11px; font-weight:600; }
-  .usimg{ width:100%; border-radius:8px; border:1px solid #334155; display:block; }
+  .usimg{ width:100%; height:auto; border-radius:8px; border:1px solid #334155; display:block; }
   .credit{ font-size:.74rem; color:#64748b; text-align:right; margin-top:4px; }
   .disc{ background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:8px; padding:12px 16px;
          font-size:.84rem; line-height:1.5; margin-top:8px; }
@@ -146,8 +146,8 @@
         </div>
       </div>
       <div class="row" style="margin-top:8px;">
-        <div><img class="usimg" src="assets/seg/pv_rpv_schematic.jpg" alt="right portal vein schematic" style="background:#000;"><small class="note"><b>Right PV</b>：anterior → 上 8 / 下 5；posterior → 上 7 / 下 6。</small></div>
-        <div><img class="usimg" src="assets/seg/pv_lpv_hshape.jpg" alt="left portal vein H-shape" style="background:#fff;"><small class="note"><b>Left PV「工字型」H-shape</b> → segment 2 / 3 / 4 branch + ascending branch。</small></div>
+        <div><img class="usimg" src="assets/seg/pv_rpv_schematic.jpg" width="1000" height="562" loading="lazy" alt="right portal vein schematic" style="background:#000;"><small class="note"><b>Right PV</b>：anterior → 上 8 / 下 5；posterior → 上 7 / 下 6。</small></div>
+        <div><img class="usimg" src="assets/seg/pv_lpv_hshape.jpg" width="1000" height="439" loading="lazy" alt="left portal vein H-shape" style="background:#fff;"><small class="note"><b>Left PV「工字型」H-shape</b> → segment 2 / 3 / 4 branch + ascending branch。</small></div>
       </div>
       <h3>三個 vertical plane</h3>
       <table>
@@ -174,13 +174,13 @@
       <h3>超音波對位 US correlation <span class="zh" style="font-weight:400;font-size:.8rem;">（我自己的 LOGIQ E9 影像）</span></h3>
       <div class="row" style="gap:14px;">
         <div>
-          <img class="usimg" src="assets/us_portal_vein_trv.jpg" alt="Portal vein TRV">
+          <img class="usimg" src="assets/us_portal_vein_trv.jpg" width="1280" height="720" loading="lazy" alt="Portal vein TRV">
           <small class="note"><b>Liver TRV — main PV 分叉</b>：看到 right / left PV 的「T 字」分叉是門脈水平的定位基準。</small>
         </div>
         <div>
           <div class="row" style="gap:8px;grid-template-columns:1fr 1fr;">
-            <div><img class="usimg" src="assets/us_pv_hepatopetal.jpg" alt="Hepatopetal flow"><small class="note">此例為 <b>hepatopetal flow</b>（朝肝，正常）。注意：Color Doppler 紅/藍取決於機器 color map 與探頭方向，<b>不可背成「紅一定朝肝」</b>；方向判讀應結合血流相對肝門/肝內走向與 spectral Doppler。</small></div>
-            <div><img class="usimg" src="assets/us_pv_hepatofugal.jpg" alt="Hepatofugal flow"><small class="note">此例示意 <b>hepatofugal flow</b>（離肝，門脈高壓警訊）。顏色本身需依 color map／探頭方向判讀。</small></div>
+            <div><img class="usimg" src="assets/us_pv_hepatopetal.jpg" width="1280" height="720" loading="lazy" alt="Hepatopetal flow"><small class="note">此例為 <b>hepatopetal flow</b>（朝肝，正常）。注意：Color Doppler 紅/藍取決於機器 color map 與探頭方向，<b>不可背成「紅一定朝肝」</b>；方向判讀應結合血流相對肝門/肝內走向與 spectral Doppler。</small></div>
+            <div><img class="usimg" src="assets/us_pv_hepatofugal.jpg" width="1280" height="720" loading="lazy" alt="Hepatofugal flow"><small class="note">此例示意 <b>hepatofugal flow</b>（離肝，門脈高壓警訊）。顏色本身需依 color map／探頭方向判讀。</small></div>
           </div>
         </div>
       </div>
@@ -189,7 +189,7 @@
     <div class="card">
       <h3>縱切肝段巡覽 Longitudinal / sagittal segment tour</h3>
       <p class="zh" style="font-size:.88rem;margin-top:0;">由正中往右掃的矢狀/縱切面 — 探頭位置改變就切到不同 segment。拖滑桿 / ◀ ▶ / <b>圖上滾輪</b> 巡覽；角落 3D 小圖標示該切面對應的 segment。</p>
-      <div style="text-align:center;"><img id="loImg" src="assets/seg/long_1.jpg" alt="longitudinal liver segment US" style="max-width:100%;width:540px;border-radius:8px;border:1px solid #334155;background:#000;cursor:ns-resize;"></div>
+      <div style="text-align:center;"><img id="loImg" src="assets/seg/long_1.jpg" width="1000" height="1000" alt="longitudinal liver segment US" style="max-width:100%;width:540px;border-radius:8px;border:1px solid #334155;background:#000;cursor:ns-resize;height:auto"></div>
       <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
         <button class="go" style="width:auto;margin:0;padding:7px 14px;" onclick="loStep(-1)">◀</button>
         <input type="range" id="loRange" min="0" max="5" value="0" step="1" style="flex:1;accent-color:var(--g);">
@@ -203,11 +203,11 @@
       <h3>肝韌帶 Liver ligaments — caudate 與 falciform 定位</h3>
       <div class="row">
         <div>
-          <img class="usimg" src="assets/seg/lig_venosum.jpg" alt="ligamentum venosum US" style="background:#000;">
+          <img class="usimg" src="assets/seg/lig_venosum.jpg" width="1000" height="745" loading="lazy" alt="ligamentum venosum US" style="background:#000;">
           <small class="note"><b>Ligamentum venosum (LV)</b>：與 <b>retrohepatic IVC</b> + <b>LPV</b> 三者圍出 <b>caudate lobe（segment I, ＊）</b>邊界；橫切（左圖）最好辨識。</small>
         </div>
         <div>
-          <img class="usimg" src="assets/seg/lig_teres.jpg" alt="ligamentum teres US" style="background:#000;">
+          <img class="usimg" src="assets/seg/lig_teres.jpg" width="1000" height="444" loading="lazy" alt="ligamentum teres US" style="background:#000;">
           <small class="note"><b>Ligamentum teres (LT, round ligament)</b>：貼 <b>LPV</b>、沿肝腹側走，向上接 <b>falciform ligament (FL)</b>。是分 <b>左葉 medial(IV) / lateral(II,III)</b> 的 landmark。</small>
         </div>
       </div>
@@ -238,7 +238,7 @@
           <div id="pancLgCap" style="text-align:center;font-size:.86rem;color:#047857;font-weight:600;margin:6px 0 4px;min-height:2.2em;"></div>
         </div>
         <div style="flex:0 1 260px;max-width:300px;">
-          <img src="assets/panc/tv0.jpg" alt="A–E 對位圖" style="width:100%;border-radius:8px;border:1px solid #334155;background:#000;display:block;">
+          <img src="assets/panc/tv0.jpg" width="900" height="715" loading="lazy" alt="A–E 對位圖" style="width:100%;border-radius:8px;border:1px solid #334155;background:#000;display:block;height:auto">
           <div style="font-size:.8rem;color:#047857;text-align:center;font-weight:600;margin-top:5px;">橫切 A–E 對位圖<br><span style="font-weight:400;color:#475569;">A–E ＝ 左側縱切的探頭位置</span></div>
         </div>
       </div>
@@ -277,7 +277,7 @@
       <h3 style="color:#e2e8f0;">真實標註 CT 切面 — 可 scroll Radiopaedia stack</h3>
       <p style="font-size:.86rem;margin-top:0;color:#cbd5e1;">逐層標註肝段的軸向 CT（24 層，肝頂 → 肝下緣）。拖滑桿、按 ◀ ▶、或 <b>在圖上滾動滑鼠滾輪</b> 即可 scroll。每張左上角為該層出現的 segment / vessel 圖例。</p>
       <div style="text-align:center;">
-        <img id="rpImg" src="assets/rp/02.jpg" alt="annotated liver segment CT" style="max-width:100%;width:500px;border-radius:8px;border:1px solid #334155;background:#000;cursor:ns-resize;">
+        <img id="rpImg" src="assets/rp/02.jpg" width="630" height="540" alt="annotated liver segment CT" style="max-width:100%;width:500px;border-radius:8px;border:1px solid #334155;background:#000;cursor:ns-resize;height:auto">
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
         <button class="go" style="width:auto;margin:0;padding:7px 14px;background:#0ea5e9;" onclick="rpStep(-1)">◀</button>
@@ -383,18 +383,18 @@
     <div class="row">
       <div class="card">
         <h3>Fig 1 — 肝緣 Liver Edge</h3>
-        <img src="../assets/pld/pld_fig1_edge.jpg" style="width:100%;border-radius:6px;border:1px solid #d1fae5;" alt="Liver edge: (a) sharp, (b) mildly blunted, (c) markedly blunted">
+        <img src="../assets/pld/pld_fig1_edge.jpg" width="1046" height="1051" loading="lazy" style="width:100%;border-radius:6px;border:1px solid #d1fae5;height:auto" alt="Liver edge: (a) sharp, (b) mildly blunted, (c) markedly blunted">
         <small class="note" style="display:block;margin-top:5px;">(a) 銳利 score 0 · (b) 輕度鈍化 score 1（高頻）· (c) 明顯鈍化 score 2（低頻）</small>
       </div>
       <div>
         <div class="card" style="margin-bottom:16px;">
           <h3>Fig 2 — 肝表面 Liver Surface</h3>
-          <img src="../assets/pld/pld_fig2_surface.jpg" style="width:100%;border-radius:6px;border:1px solid #d1fae5;" alt="Liver surface: (a) smooth, (b) mildly irregular, (c) irregular, (d) highly irregular">
+          <img src="../assets/pld/pld_fig2_surface.jpg" width="1046" height="1007" loading="lazy" style="width:100%;border-radius:6px;border:1px solid #d1fae5;height:auto" alt="Liver surface: (a) smooth, (b) mildly irregular, (c) irregular, (d) highly irregular">
           <small class="note" style="display:block;margin-top:5px;">(a) 平滑 0 · (b) 輕度不規則 1 · (c) 不規則 2（低頻）· (d) 高度不規則 3（低頻）</small>
         </div>
         <div class="card">
           <h3>Fig 3 — 肝實質紋理 Parenchymal Texture</h3>
-          <img src="../assets/pld/pld_fig3_texture.jpg" style="width:100%;border-radius:6px;border:1px solid #d1fae5;" alt="Parenchymal texture: (a) fine, (b) mildly coarse, (c) coarse, (d) highly coarse">
+          <img src="../assets/pld/pld_fig3_texture.jpg" width="1046" height="1067" loading="lazy" style="width:100%;border-radius:6px;border:1px solid #d1fae5;height:auto" alt="Parenchymal texture: (a) fine, (b) mildly coarse, (c) coarse, (d) highly coarse">
           <small class="note" style="display:block;margin-top:5px;">(a) 細緻 0 · (b) 輕度粗糙 1 · (c) 粗糙 2（低頻）· (d) 高度粗糙 3（低頻）</small>
         </div>
       </div>
@@ -546,7 +546,7 @@
     <div class="card">
       <h3>各 phase 影像示意 — 滑動看哪些會亮</h3>
       <p class="zh" style="font-size:.86rem;margin-top:0;">拖滑桿 / ◀ ▶ / <b>圖上滾輪</b>，看同一套器官在不同 phase 哪些結構/病灶變亮。</p>
-      <div style="text-align:center;"><img id="ctpImg" src="assets/ctphase/p1.jpg" alt="CT phase illustration" style="max-width:100%;width:470px;border-radius:8px;border:1px solid #334155;background:#000;cursor:ns-resize;"></div>
+      <div style="text-align:center;"><img id="ctpImg" src="assets/ctphase/p1.jpg" width="535" height="498" alt="CT phase illustration" style="max-width:100%;width:470px;border-radius:8px;border:1px solid #334155;background:#000;cursor:ns-resize;height:auto"></div>
       <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
         <button class="go" style="width:auto;margin:0;padding:7px 14px;" onclick="ctpStep(-1)">◀</button>
         <input type="range" id="ctpRange" min="0" max="5" value="0" step="1" style="flex:1;accent-color:var(--g);">

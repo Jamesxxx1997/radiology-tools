@@ -30,13 +30,7 @@
   <div id="sec-bile-duct" class="src-banner src-mine">📗 <b>Bile Duct</b> — jamesxxx1997 · IHD/EHD measurement, dilatation signs, scanning technique.</div>
   <iframe id="bileDuctFrame" src="mine/bile_duct.html" scrolling="no"></iframe>
 
-  <script>
-    function fit(f){ try { var d=f.contentDocument||f.contentWindow.document; if(d&&d.body){ f.style.height=(d.body.scrollHeight+40)+'px'; } } catch(e){} }
-    ['gbFrame','bileDuctFrame'].forEach(function(id){
-      var f=document.getElementById(id);
-      f.addEventListener('load', function(){ fit(f); [400,1200,2500,4000].forEach(function(t){ setTimeout(function(){ fit(f); }, t); }); });
-    });
-    window.addEventListener('resize', function(){ ['gbFrame','bileDuctFrame'].forEach(function(id){ fit(document.getElementById(id)); }); });
-  </script>
+  <script src="frames.js"></script>
+  <script>fitFrames(['gbFrame', 'bileDuctFrame']);</script>
 </body>
 </html>
